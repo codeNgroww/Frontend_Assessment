@@ -1,14 +1,20 @@
 import React, { useState, useEffect } from 'react';
-import SuccessModal from './sucessModal';
 
 
 interface NewOrderModalProps {
     isOpen: boolean;
     onClose: () => void;
-    onSave: (order: { customer: string; location: string; status: string; total: number }) => void;
+    onSave: (order: {
+        id?: string;
+        customer: string;
+        location: string;
+        status: string;
+        total: number;
+    }) => void;
+    editOrder?: any; // NEW
 }
 
-const NewOrderModal: React.FC<NewOrderModalProps> = ({ isOpen, onClose, onSave }) => {
+const NewOrderModal: React.FC<NewOrderModalProps> = ({ isOpen, onClose, onSave, editOrder }) => {
     const [customer, setCustomer] = useState('');
     const [location, setLocation] = useState('');
     const [status, setStatus] = useState('Pending');
@@ -18,12 +24,22 @@ const NewOrderModal: React.FC<NewOrderModalProps> = ({ isOpen, onClose, onSave }
 
     React.useEffect(() => {
         if (isOpen) {
-            setCustomer('');
-            setLocation('');
-            setStatus('Pending');
-            setTotal('');
+            if (editOrder) {
+                // Editing: populate fields
+                setCustomer(editOrder.customer);
+                setLocation(editOrder.location);
+                setStatus(editOrder.status);
+                setTotal(editOrder.total);
+            } else {
+                // Creating new: reset fields
+                setCustomer('');
+                setLocation('');
+                setStatus('Pending');
+                setTotal('');
+            }
         }
-    }, [isOpen]);
+    }, [isOpen, editOrder]);
+
 
     // Close modal on Escape key
     useEffect(() => {
@@ -44,25 +60,36 @@ const NewOrderModal: React.FC<NewOrderModalProps> = ({ isOpen, onClose, onSave }
             return;
         }
 
-        onSave({
-            customer,
+        const orderData = {
+            customer, // if editing, customer will remain the same
             location,
             status,
-            total: total as number,
-        });
+            total: Number(total), // ensure total is a number
+        };
+
+        if (editOrder) {
+            // Editing existing order
+            onSave({ ...orderData, id: editOrder.id });
+        } else {
+            // Creating new order
+            onSave(orderData);
+        }
 
         // Show success popup
         setShowSuccess(true);
 
-        // Close order modal (optional – recommended)
+        // Close modal
         onClose();
 
-        // Reset form
-        setCustomer('');
-        setLocation('');
-        setStatus('Pending');
-        setTotal('');
+        // Reset form only if creating new
+        if (!editOrder) {
+            setCustomer('');
+            setLocation('');
+            setStatus('Pending');
+            setTotal('');
+        }
     };
+
 
 
     return (
@@ -148,11 +175,6 @@ const NewOrderModal: React.FC<NewOrderModalProps> = ({ isOpen, onClose, onSave }
                     </form>
                 </div>
             </div>
-            <SuccessModal
-                isOpen={showSuccess}
-                onClose={() => setShowSuccess(false)}
-                message="Order saved successfully!"
-            />
         </>
     );
 };
