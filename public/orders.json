@@ -1,0 +1,76 @@
+{
+  "orders": [
+    {
+      "id": "ORD-001",
+      "customer": "Alice Smith",
+      "location": "New York, NY",
+      "status": "Processing",
+      "total": 120.5,
+      "createdAt": "2023-10-25T10:30:00Z"
+    },
+    {
+      "id": "ORD-002",
+      "customer": "Bob Jones",
+      "location": "Los Angeles, CA",
+      "status": "Shipped",
+      "total": 85,
+      "createdAt": "2023-10-24T14:15:00Z"
+    },
+    {
+      "id": "ORD-003",
+      "customer": "Charlie Brown",
+      "location": "Chicago, IL",
+      "status": "Pending",
+      "total": 250,
+      "createdAt": "2023-10-26T09:00:00Z"
+    },
+    {
+      "id": "ORD-004",
+      "customer": "Diana Prince",
+      "location": "Miami, FL",
+      "status": "Delivered",
+      "total": 45,
+      "createdAt": "2023-10-20T16:45:00Z"
+    },
+    {
+      "id": "ORD-005",
+      "customer": "Evan Wright",
+      "location": "Seattle, WA",
+      "status": "Processing",
+      "total": 300.25,
+      "createdAt": "2023-10-25T11:20:00Z"
+    },
+    {
+      "id": "ORD-6295",
+      "customer": "Ahslin",
+      "location": "Malapuram",
+      "status": "Processing",
+      "total": 1000,
+      "createdAt": "2025-12-16T17:05:08.371Z"
+    },
+    {
+      "id": "ORD-2661",
+      "customer": "Ajmal",
+      "location": "India",
+      "status": "Pending",
+      "total": 2000,
+      "createdAt": "2025-12-16T17:15:21.992Z"
+    },
+    {
+      "id": "ORD-4781",
+      "customer": "Ferguson",
+      "location": "Australia",
+      "status": "Processing",
+      "total": 20000,
+      "createdAt": "2025-12-17T03:54:44.468Z"
+    },
+    {
+      "id": "ORD-9535",
+      "customer": "Ravi",
+      "location": "England",
+      "status": "Pending",
+      "total": 2,
+      "createdAt": "2025-12-17T04:18:02.682Z"
+    }
+  ]
+}
